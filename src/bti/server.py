@@ -41,6 +41,8 @@ REJECTED_BODY_DRAIN_TIMEOUT_SECONDS = 0.25
 class AppServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
+    # Browser reloads through the tunnel can open several origin connections at once.
+    request_queue_size = 64
 
     def __init__(self, address: tuple[str, int], handler: type[BaseHTTPRequestHandler], db_path: str | Path):
         # Pin a coherent UI release for this process; API permissions remain live.
